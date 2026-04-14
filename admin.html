@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Picks Admin – MumbaiEats.in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['class','[data-theme="dark"]'],
+      theme: { extend: {
+        fontFamily: { display: ['Syne','sans-serif'], body: ['DM Sans','sans-serif'] },
+        colors: { saffron:'#FF6B00', turmeric:'#F5A623', chili:'#E8143C', mint:'#00B894', cream:'#FFF8F0', coal:'#1A1008' }
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="font-body bg-cream text-coal transition-colors duration-300">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16 md:h-20">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="text-2xl">🍛</span>
+        <div>
+          <span class="font-display font-800 text-xl text-saffron">Mumbai</span><span class="font-display font-800 text-xl text-coal dark:text-white">Eats</span>
+          <div class="text-[9px] text-gray-400 tracking-widest uppercase -mt-1">.in</div>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="listing.html" class="nav-link">Explore</a>
+        <a href="map.html" class="nav-link">Map View</a>
+        <a href="admin.html" class="nav-link active">Top Picks</a>
+      </div>
+      <button id="themeToggle" class="w-9 h-9 rounded-full flex items-center justify-center bg-white/80 dark:bg-coal/80 shadow border border-gray-100 dark:border-gray-700">
+        <span class="theme-icon text-lg">🌙</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="pt-28 pb-20 px-4 max-w-5xl mx-auto">
+    <div class="flex items-center gap-4 mb-10">
+      <div class="w-12 h-12 rounded-2xl bg-saffron/10 flex items-center justify-center text-2xl">⭐</div>
+      <div>
+        <h1 class="font-display font-extrabold text-4xl text-coal dark:text-white">Top Picks</h1>
+        <p class="text-gray-400">Curated by MumbaiEats editors</p>
+      </div>
+    </div>
+
+    <!-- Add custom pick form -->
+    <div class="bg-white dark:bg-gray-900 rounded-3xl border border-gray-100 dark:border-gray-800 p-6 md:p-8 mb-10 shadow-sm">
+      <h2 class="font-display font-bold text-2xl text-coal dark:text-white mb-6">+ Add a Top Pick</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div>
+          <label class="admin-label">Restaurant Name *</label>
+          <input id="adminName" type="text" placeholder="e.g. Ashok Vada Pav" class="admin-input" />
+        </div>
+        <div>
+          <label class="admin-label">Category *</label>
+          <select id="adminCategory" class="admin-input">
+            <option value="">Select category</option>
+            <option value="vadapav">🥖 Vada Pav</option>
+            <option value="biryani">🍛 Biryani</option>
+            <option value="streetfood">🌮 Street Food</option>
+            <option value="cafe">☕ Cafe</option>
+          </select>
+        </div>
+        <div>
+          <label class="admin-label">Address / Locality</label>
+          <input id="adminAddress" type="text" placeholder="e.g. Dadar, Mumbai" class="admin-input" />
+        </div>
+        <div>
+          <label class="admin-label">Rating (1–5)</label>
+          <input id="adminRating" type="number" min="1" max="5" step="0.1" placeholder="4.5" class="admin-input" />
+        </div>
+        <div>
+          <label class="admin-label">Phone Number</label>
+          <input id="adminPhone" type="tel" placeholder="+91 98765 43210" class="admin-input" />
+        </div>
+        <div>
+          <label class="admin-label">Badge / Tag</label>
+          <input id="adminBadge" type="text" placeholder="e.g. Editor's Choice, Trending" class="admin-input" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="admin-label">Description / Note</label>
+          <textarea id="adminDesc" rows="3" placeholder="Why is this place special?" class="admin-input resize-none"></textarea>
+        </div>
+        <div>
+          <label class="admin-label">Emoji Icon</label>
+          <input id="adminEmoji" type="text" placeholder="🥖" class="admin-input" />
+        </div>
+        <div>
+          <label class="admin-label">Google Place ID (optional)</label>
+          <input id="adminPlaceId" type="text" placeholder="ChIJxxxxxxxx" class="admin-input" />
+        </div>
+      </div>
+      <button onclick="addTopPick()" class="mt-6 bg-saffron hover:bg-orange-600 text-white font-display font-semibold px-8 py-3.5 rounded-2xl transition-all hover:scale-105 shadow-lg shadow-saffron/20">
+        + Add to Top Picks
+      </button>
+      <p id="adminMsg" class="mt-3 text-sm text-mint hidden">✅ Added successfully!</p>
+    </div>
+
+    <!-- Trending section -->
+    <div class="mb-8">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-display font-bold text-2xl text-coal dark:text-white">🔥 Trending Now</h2>
+        <span class="text-xs text-gray-400">Auto-updated from ratings</span>
+      </div>
+      <div id="trendingGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Custom top picks list -->
+    <div>
+      <h2 class="font-display font-bold text-2xl text-coal dark:text-white mb-4">📌 My Custom Picks</h2>
+      <div id="customPicksList" class="space-y-3">
+        <p class="text-gray-400 text-sm" id="emptyPicksMsg">No custom picks yet. Add one above!</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-coal text-white py-8 px-4 text-center text-sm text-gray-500">
+    <p>© 2025 MumbaiEats.in · <a href="index.html" class="hover:text-saffron">Home</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
